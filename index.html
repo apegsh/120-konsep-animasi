@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Katalog interaktif 120 konsep animasi berbasis kode (CSS, SVG, Canvas 2D, Fisika, Matematika, Fraktal, 3D, Mikro-UI, Shader, Algoritma) lengkap dengan kode sumber mandiri offline." />
+  <title>120 Konsep Animasi Berbasis Kode — Katalog Interaktif</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171614'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='%23c8552b' transform='rotate(12 16 16)'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/gallery.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Katalog Animasi Kode</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-random" class="btn btn-ghost" type="button" title="Buka animasi acak">Acak Konsep</button>
+        <button id="btn-theme" class="btn btn-ghost" type="button" aria-label="Ganti tema terang atau gelap">Mode Gelap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>120 Konsep Animasi Berbasis Kode</h1>
+        <p class="hero-lead">
+          Eksplorasi sepuluh disiplin gerak digital—dari CSS keyframes hingga simulasi fisika Verlet, fraktal, proyeksi 3D, raymarching SDF, dan visualisasi algoritma. Seluruh berkas berjalan mandiri 100% offline.
+        </p>
+      </div>
+      <dl class="hero-stats" aria-label="Ringkasan Koleksi">
+        <div><dt>Konsep</dt><dd id="stat-total">120</dd></div>
+        <div><dt>Kategori</dt><dd>10</dd></div>
+        <div><dt>Dependensi</dt><dd>0</dd></div>
+      </dl>
+    </section>
+
+    <section class="spotlight" aria-label="Pratinjau Unggulan">
+      <div class="spotlight-stage">
+        <iframe id="spotlight-frame" title="Pratinjau langsung animasi unggulan" loading="eager"></iframe>
+        <div class="spotlight-controls">
+          <button id="spot-prev" class="spot-btn" type="button" aria-label="Konsep sebelumnya">←</button>
+          <button id="spot-next" class="spot-btn" type="button" aria-label="Konsep berikutnya">→</button>
+          <button id="spot-reload" class="spot-btn" type="button" aria-label="Muat ulang demo">↻</button>
+        </div>
+      </div>
+      <div class="spotlight-info">
+        <div class="spot-meta-top">
+          <span id="spot-num" class="spot-num">#037</span>
+          <span id="spot-cat" class="spot-cat">Partikel &amp; Simulasi Fisika</span>
+        </div>
+        <h2 id="spot-title">Konstelasi Jaringan Partikel</h2>
+        <p id="spot-desc" class="spot-desc"></p>
+        <p id="spot-principle" class="spot-principle"></p>
+        <div class="spot-tags">
+          <span id="spot-tech" class="meta-chip"></span>
+          <span id="spot-level" class="meta-chip"></span>
+        </div>
+        <div class="spot-actions">
+          <button id="spot-inspect" class="btn btn-primary" type="button">Lihat Kode &amp; Detail</button>
+          <a id="spot-open" class="btn btn-outline" href="#" target="_blank" rel="noopener">Buka Penuh ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Pencarian dan Filter">
+      <div class="toolbar-row">
+        <label class="search-wrap" for="search-input">
+          <span class="sr-only">Cari konsep animasi</span>
+          <input id="search-input" type="search" placeholder="Cari judul, nomor (042), teknik (Verlet, SVG, Fourier)..." autocomplete="off" />
+        </label>
+        <div class="toolbar-right">
+          <label class="select-wrap" for="level-filter">
+            <span class="sr-only">Filter tingkat kesulitan</span>
+            <select id="level-filter">
+              <option value="all">Semua Tingkat</option>
+              <option value="Dasar">Dasar</option>
+              <option value="Menengah">Menengah</option>
+              <option value="Mahir">Mahir</option>
+            </select>
+          </label>
+          <label class="toggle-wrap" for="hover-live">
+            <input id="hover-live" type="checkbox" checked />
+            <span>Live saat hover</span>
+          </label>
+        </div>
+      </div>
+      <nav id="category-tabs" class="cat-tabs" aria-label="Filter kategori"></nav>
+      <div class="result-line">
+        <span id="result-count">Menampilkan 120 dari 120 konsep</span>
+        <button id="btn-clear" class="link-reset" type="button" hidden>Reset filter</button>
+      </div>
+    </section>
+
+    <section id="catalog-grid" class="catalog-grid" aria-label="Daftar Konsep Animasi"></section>
+  </main>
+
+  <footer class="footer container">
+    <p>Gunakan <code>Space</code> untuk jeda, <code>R</code> untuk reset di tiap halaman demo. Tekan <code>←</code> / <code>→</code> saat modal terbuka untuk berpindah konsep.</p>
+    <p>Seluruh 120 demo ditulis dengan HTML5, CSS3, SVG, dan JavaScript murni.</p>
+  </footer>
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close="1"></div>
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modal-num" class="modal-num">#001</span>
+          <h3 id="modal-title">Judul Animasi</h3>
+        </div>
+        <div class="modal-nav">
+          <button id="modal-prev" class="btn btn-ghost btn-sm" type="button">← Prev</button>
+          <button id="modal-next" class="btn btn-ghost btn-sm" type="button">Next →</button>
+          <button id="modal-close" class="btn btn-ghost btn-sm" type="button" aria-label="Tutup modal">Tutup ✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-preview">
+          <iframe id="modal-frame" title="Pratinjau animasi penuh"></iframe>
+          <div class="modal-preview-bar">
+            <span id="modal-hint" class="preview-hint">Space: Jeda · R: Reset</span>
+            <div class="preview-bar-actions">
+              <button id="modal-reload" class="btn btn-ghost btn-sm" type="button">Muat Ulang</button>
+              <a id="modal-open" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener">Tab Baru ↗</a>
+            </div>
+          </div>
+        </div>
+        <div class="modal-side">
+          <div class="side-tabs" role="tablist">
+            <button id="tab-info" class="side-tab active" role="tab" aria-selected="true" type="button">Tentang Konsep</button>
+            <button id="tab-code" class="side-tab" role="tab" aria-selected="false" type="button">Kode Sumber</button>
+          </div>
+          <div id="panel-info" class="side-panel" role="tabpanel">
+            <dl class="detail-list">
+              <div><dt>Kategori</dt><dd id="m-cat"></dd></div>
+              <div><dt>Teknologi</dt><dd id="m-tech"></dd></div>
+              <div><dt>Tingkat</dt><dd id="m-level"></dd></div>
+              <div><dt>Berkas</dt><dd><code id="m-path"></code></dd></div>
+            </dl>
+            <h4>Deskripsi</h4>
+            <p id="m-desc"></p>
+            <h4>Prinsip Matematika / Kode</h4>
+            <p id="m-principle"></p>
+            <h4>Contoh Penggunaan</h4>
+            <p id="m-usecase"></p>
+            <div class="side-cta">
+              <button id="btn-set-spotlight" class="btn btn-outline" type="button">Pasang di Spotlight</button>
+              <button id="btn-download-info" class="btn btn-primary" type="button">Unduh HTML</button>
+            </div>
+          </div>
+          <div id="panel-code" class="side-panel code-panel" role="tabpanel" hidden>
+            <div class="code-actions">
+              <button id="btn-copy" class="btn btn-primary btn-sm" type="button">Salin Kode</button>
+              <button id="btn-download-code" class="btn btn-outline btn-sm" type="button">Unduh HTML</button>
+            </div>
+            <pre><code id="code-view"></code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/catalog.js"></script>
+  <script src="assets/sources.js"></script>
+  <script src="assets/gallery.js"></script>
+</body>
+</html>
