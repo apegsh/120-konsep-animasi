@@ -1,0 +1,48 @@
+
+name: Deploy Animation Catalog
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Prepare website
+        run: |
+          mkdir -p extracted _site
+          unzip -q 120-konsep-animasi-kode.zip -d extracted
+
+          ROOT_DIR="$(find extracted -mindepth 1 -maxdepth 1 -type d | head -n 1)"
+
+          if [ ! -f "$ROOT_DIR/index.html" ]; then
+            echo "index.html tidak ditemukan"
+            exit 1
+          fi
+
+          cp -a "$ROOT_DIR"/. _site/
+          touch _site/.nojekyll
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
+        
